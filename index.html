@@ -5,16 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quantropy: an algorithmic trading system for NSE</title>
   <meta name="description" content="Quantropy is an algorithmic trading system for India's NSE, built by Shreekar Mane: strategy research labs, realistic backtests, paper trading and an execution core with risk controls.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap top-row">
-    <a class="brand" href="#">Quantropy</a>
+    <a class="brand" href="#"><i></i>Quantropy</a>
     <nav>
       <a href="#what">What it is</a>
       <a href="#how">How it works</a>
+      <a href="#backtests">Backtests</a>
       <a href="#research">Research</a>
       <a href="#screens">Screens</a>
       <a href="#me">Who built it</a>
@@ -24,153 +28,210 @@
 
 <section class="hero">
   <div class="wrap">
-    <h1>An algorithmic trading system for NSE, built from scratch</h1>
+    <h1>An algorithmic trading system for NSE, <strong>built from scratch</strong><span class="cursor"></span></h1>
     <p class="lead">Quantropy is my personal project to learn how quant trading really works: researching a
       strategy, testing it honestly, and running it against the live market with the money side handled
       carefully. One web dashboard drives all of it.</p>
     <p class="by">Built by <a href="#me">Shreekar Mane</a>, CSE at IIT Jodhpur. The code is private; I am happy
       to show it in a call.</p>
+    <div class="facts">
+      <div><b>4</b><span>programs talking over Redis</span></div>
+      <div><b>~80</b><span>strategy ideas tested and written up</span></div>
+      <div><b>2013</b><span>NSE data from, adjusted and audited</span></div>
+      <div><b>2</b><span>broker APIs: Kotak Neo and Angel One</span></div>
+    </div>
   </div>
 </section>
 
-<main>
+<main class="wrap">
 
-<section id="what" class="wrap block">
-  <h2>What it is</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>Alpha Research</h3>
+<section id="what" class="block split">
+  <header class="side"><span class="num">01</span><h2>What it <strong>is</strong></h2></header>
+  <div class="body rows">
+    <div class="row"><h3>Alpha Research</h3>
       <p>Strategies that hold shares overnight, written as short formulas over a dates x stocks matrix, with
         48 operators (ranks, z-scores, time-series windows, sector neutralising) and 127 data fields: prices,
-        volumes, delivery data, results, F&amp;O open interest and more.</p>
-    </div>
-    <div class="card">
-      <h3>Pulse Research</h3>
+        volumes, delivery data, results, F&amp;O open interest and more.</p></div>
+    <div class="row"><h3>Pulse Research</h3>
       <p>Intraday strategies written in Python, fed minute candles in the same order the live market sends
-        them. Equity, futures and index options, with the option contract picked by a rule.</p>
-    </div>
-    <div class="card">
-      <h3>Simulation and Paper Trading</h3>
+        them. Equity, futures and index options, with the option contract picked by a rule.</p></div>
+    <div class="row"><h3>Simulation and Paper Trading</h3>
       <p>Replay any past day candle by candle, or a recorded live session tick by tick. Paper Trading runs the
-        deployed strategies on today's market with paper money.</p>
-    </div>
-    <div class="card">
-      <h3>Real Trading</h3>
+        deployed strategies on today's market with paper money.</p></div>
+    <div class="row"><h3>Real Trading</h3>
       <p>Connected to two brokers' APIs (Kotak Neo and Angel One) for the live feed and orders. It is built but
-        kept switched off until paper trading has proven the strategies.</p>
-    </div>
+        kept switched off until paper trading has proven the strategies.</p></div>
   </div>
 </section>
 
-<section id="how" class="wrap block">
-  <h2>How it works</h2>
-  <p>Four programs that talk only through Redis, with Core in the middle. The engines say what they would like to
-    hold; Core decides what is actually bought, because it owns the money. The dashboard never trades by itself: it
-    sends its commands to Core and shows what Core reports back.</p>
-
-  <div class="diagram" aria-label="Core in the middle: the dashboard and the engines talk to it over Redis, and it talks to the broker">
-    <div class="node">Web dashboard<small>FastAPI + Angular; the research labs run here</small></div>
-    <div class="arrow">commands &#8595; &nbsp; &#8593; status, book, ticks &nbsp; (Redis)</div>
-    <div class="mid">
-      <div class="col">
-        <div class="node">Alpha engine<small>one target list a session</small></div>
-        <div class="node">Pulse engine<small>reads every minute candle</small></div>
-      </div>
-      <div class="arrow side">&#8592; candles, universes<br>targets &#8594;<br><span>(Redis)</span></div>
-      <div class="node core">Core<small>sizing, risk checks, orders, fills, the book</small></div>
+<section id="how" class="block">
+  <div class="split">
+    <header class="side"><span class="num">02</span><h2>How it <strong>works</strong></h2></header>
+    <div class="body">
+      <p>Four programs that talk only through Redis, with Core in the middle. The engines say what they would like
+        to hold; Core decides what is actually bought, because it owns the money. The dashboard never trades by
+        itself: it sends its commands to Core and shows what Core reports back.</p>
     </div>
-    <div class="arrow">&#8597;</div>
-    <div class="node">Broker feed and orders<small>or a recorded session, or stored bars, in a simulation</small></div>
-    <div class="arrow">&#8595;</div>
-    <div class="node">PostgreSQL and the data store<small>history, run reports, orders, research; NSE data since 2013</small></div>
   </div>
 
-  <ul class="points">
-    <li><strong>One code path.</strong> A backtest, a simulation, paper trading and real trading go through the
-      same core. They differ only in where prices come from and who fills the order, so a result in research
-      means the same thing live.</li>
-    <li><strong>Separate stacks.</strong> Simulation, paper and real each run with their own Redis, and every run
-      carries its own token, so a signal from an old run can never reach a new one.</li>
-    <li><strong>Deterministic replays.</strong> A simulation waits for every engine to finish each minute before
-      moving on, so a result does not depend on how fast the machine is.</li>
-    <li><strong>Risk lives in one place.</strong> Stops, daily loss limits, exposure and leverage caps are the
-      core's, checked the same way in research and live.</li>
-  </ul>
+  <div class="diagram">
+    <svg viewBox="0 0 1100 600" role="img" aria-label="Core in the middle: the dashboard above it, the alpha and pulse engines on its left, the broker on its right, the database below. The programs talk over Redis.">
+      <defs>
+        <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11"
+                markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4f9cf9"/></marker>
+      </defs>
+
+      <rect class="box" x="420" y="20" width="260" height="84" rx="10"/>
+      <text class="t" x="550" y="56">Web dashboard</text>
+      <text class="s" x="550" y="82">FastAPI + Angular, the research labs</text>
+
+      <rect class="group" x="20" y="196" width="262" height="208" rx="12"/>
+      <text class="g" x="151" y="220">ENGINES</text>
+      <rect class="box" x="40" y="234" width="222" height="70" rx="9"/>
+      <text class="t" x="151" y="264">Alpha engine</text>
+      <text class="s" x="151" y="288">one target list a session</text>
+      <rect class="box" x="40" y="316" width="222" height="70" rx="9"/>
+      <text class="t" x="151" y="346">Pulse engine</text>
+      <text class="s" x="151" y="370">reads every minute candle</text>
+
+      <rect class="box core" x="420" y="250" width="260" height="100" rx="10"/>
+      <text class="t" x="550" y="292">Core</text>
+      <text class="s" x="550" y="318">sizing, risk checks, orders,</text>
+      <text class="s" x="550" y="336">fills, the book</text>
+
+      <rect class="box" x="820" y="250" width="260" height="100" rx="10"/>
+      <text class="t" x="950" y="288">Broker</text>
+      <text class="s" x="950" y="312">live feed and orders</text>
+      <text class="s" x="950" y="330">(a replay in a simulation)</text>
+
+      <rect class="box" x="420" y="490" width="260" height="90" rx="10"/>
+      <text class="t" x="550" y="527">PostgreSQL + data store</text>
+      <text class="s" x="550" y="553">history, run reports, NSE since 2013</text>
+
+      <line x1="505" y1="104" x2="505" y2="248" marker-end="url(#head)"/>
+      <line x1="595" y1="250" x2="595" y2="106" marker-end="url(#head)"/>
+      <text class="l end" x="493" y="182">commands</text>
+      <text class="l" x="607" y="182">status, book, ticks</text>
+      <text class="bus" x="550" y="181">REDIS</text>
+
+      <line x1="420" y1="284" x2="284" y2="284" marker-end="url(#head)"/>
+      <line x1="282" y1="318" x2="418" y2="318" marker-end="url(#head)"/>
+      <text class="l mid" x="351" y="272">candles, universes</text>
+      <text class="bus" x="351" y="305">REDIS</text>
+      <text class="l mid" x="351" y="342">target weights</text>
+
+      <line x1="680" y1="284" x2="818" y2="284" marker-end="url(#head)"/>
+      <line x1="820" y1="318" x2="682" y2="318" marker-end="url(#head)"/>
+      <text class="l mid" x="750" y="272">orders</text>
+      <text class="bus" x="750" y="305">BROKER API</text>
+      <text class="l mid" x="750" y="342">ticks, fills</text>
+
+      <line x1="550" y1="350" x2="550" y2="488" marker-end="url(#head)"/>
+      <text class="l" x="564" y="424">the book, orders, results</text>
+    </svg>
+  </div>
+  <p class="swipe">Scroll the diagram sideways to see all of it.</p>
+
+  <div class="split">
+    <div></div>
+    <ul class="points body">
+      <li><strong>One code path.</strong> A backtest, a simulation, paper trading and real trading go through the
+        same core. They differ only in where prices come from and who fills the order, so a result in research
+        means the same thing live.</li>
+      <li><strong>Separate stacks.</strong> Simulation, paper and real each run with their own Redis, and every run
+        carries its own token, so a signal from an old run can never reach a new one.</li>
+      <li><strong>Deterministic replays.</strong> A simulation waits for every engine to finish each minute before
+        moving on, so a result does not depend on how fast the machine is.</li>
+      <li><strong>Risk lives in one place.</strong> Stops, daily loss limits, exposure and leverage caps are the
+        core's, checked the same way in research and live.</li>
+    </ul>
+  </div>
 </section>
 
-<section class="wrap block">
-  <h2>Backtests that try not to lie</h2>
-  <p>Most homemade backtests look great because they cheat without meaning to. These are the things Quantropy
-    does to avoid that:</p>
-  <ul class="points">
-    <li><strong>No trading on the price you used to decide.</strong> A signal on the minute starting at T trades
-      from the open of minute T + 1 (or later, with a delay setting). An overnight strategy trades at the next
-      morning's opening auction.</li>
-    <li><strong>Every Indian charge.</strong> STT, exchange fees, stamp duty, SEBI fee, GST, the broker's DP charge
-      and brokerage, per order, as the broker would bill them. Option spreads are charged too.</li>
-    <li><strong>The right companies on the right day.</strong> Universes are rebuilt day by day from what was known
-      then (for example the 60 most traded F&amp;O stocks of the last 20 sessions), so a backtest never trades
-      a company only because we know today that it did well.</li>
-    <li><strong>Prices adjusted for splits and bonuses</strong>, with an audit that flags suspicious data.</li>
-    <li><strong>Train and test periods kept apart</strong>, and a quick mode that hides the test years until the
-      idea is ready to be judged on them.</li>
-    <li><strong>Cross-checked.</strong> I reran strategies through an independent open-source engine
-      (NautilusTrader) and the two agree.</li>
-  </ul>
+<section id="backtests" class="block split">
+  <header class="side"><span class="num">03</span><h2>Backtests that <strong>try not to lie</strong></h2></header>
+  <div class="body">
+    <p>Most homemade backtests look great because they cheat without meaning to. These are the things Quantropy
+      does to avoid that:</p>
+    <ul class="points">
+      <li><strong>No trading on the price you used to decide.</strong> A signal on the minute starting at T trades
+        from the open of minute T + 1 (or later, with a delay setting). An overnight strategy trades at the next
+        morning's opening auction.</li>
+      <li><strong>Every Indian charge.</strong> STT, exchange fees, stamp duty, SEBI fee, GST, the broker's DP charge
+        and brokerage, per order, as the broker would bill them. Option spreads are charged too.</li>
+      <li><strong>The right companies on the right day.</strong> Universes are rebuilt day by day from what was known
+        then (for example the 60 most traded F&amp;O stocks of the last 20 sessions), so a backtest never trades
+        a company only because we know today that it did well.</li>
+      <li><strong>Prices adjusted for splits and bonuses</strong>, with an audit that flags suspicious data.</li>
+      <li><strong>Train and test periods kept apart</strong>, and a quick mode that hides the test years until the
+        idea is ready to be judged on them.</li>
+      <li><strong>Cross-checked.</strong> I reran strategies through an independent open-source engine
+        (NautilusTrader) and the two agree.</li>
+    </ul>
+  </div>
 </section>
 
-<section id="research" class="wrap block">
-  <h2>How I research</h2>
-  <p>Every idea starts from a reason someone else would pay for it: a forced seller, a slow reaction to news, a
-    fee, a rule of the exchange. Then it has to clear a bar I wrote down before testing:</p>
-  <ul class="points">
-    <li>Profitable <strong>after all costs</strong>, in <strong>every year</strong>.</li>
-    <li>On <strong>both halves</strong> of ten years of data (2017 to 2021 and 2022 to 2026).</li>
-    <li>Still positive with its <strong>ten best days removed</strong>, so it is not two lucky days.</li>
-    <li>And judged by what it does to the <strong>whole account</strong> next to the strategies already running.</li>
-  </ul>
-  <p>I have tested around 80 ideas this way: opening auction gaps, results announcements, F&amp;O open
-    interest, option selling around expiry, overnight holding, volume bursts and many more. Most failed, and I
-    keep a written note of why each one did. That ledger taught me more than the few that passed. One intraday
-    strategy made it through and is deployed to paper trading.</p>
+<section id="research" class="block split">
+  <header class="side"><span class="num">04</span><h2>How I <strong>research</strong></h2></header>
+  <div class="body">
+    <p>Every idea starts from a reason someone else would pay for it: a forced seller, a slow reaction to news, a
+      fee, a rule of the exchange. Then it has to clear a bar I wrote down before testing:</p>
+    <ul class="points">
+      <li>Profitable <strong>after all costs</strong>, in <strong>every year</strong>.</li>
+      <li>On <strong>both halves</strong> of ten years of data (2017 to 2021 and 2022 to 2026).</li>
+      <li>Still positive with its <strong>ten best days removed</strong>, so it is not two lucky days.</li>
+      <li>And judged by what it does to the <strong>whole account</strong> next to the strategies already running.</li>
+    </ul>
+    <p>I have tested around 80 ideas this way: opening auction gaps, results announcements, F&amp;O open
+      interest, option selling around expiry, overnight holding, volume bursts and many more. Most failed, and I
+      keep a written note of why each one did. That ledger taught me more than the few that passed. One intraday
+      strategy made it through and is deployed to paper trading.</p>
+  </div>
 </section>
 
-<section id="screens" class="wrap block">
-  <h2>Screens</h2>
-  <p class="note">Taken from Simulation, Paper Trading and the research labs. Strategy code and formulas are left out on purpose. Click a screen to see it full size.</p>
+<section id="screens" class="block">
+  <div class="split">
+    <header class="side"><span class="num">05</span><h2><strong>Screens</strong></h2></header>
+    <p class="note body">Taken from Simulation, Paper Trading and the research labs. The code shown is of research
+      examples; the deployed strategies' code and formulas stay private. Click a screen to see it full size, and
+      use the arrow keys to move between them.</p>
+  </div>
   <div class="gallery">
-    <figure><a href="images/alphas.webp" target="_blank"><img src="images/alphas.webp" alt="Alpha Research: every alpha with its best run" loading="lazy"></a><figcaption>Alpha Research: every alpha with its best run</figcaption></figure>
-    <figure><a href="images/alpha-result.webp" target="_blank"><img src="images/alpha-result.webp" alt="An alpha's backtest: train and test kept apart, costs, beta, drawdown" loading="lazy"></a><figcaption>An alpha's backtest: train and test kept apart, costs, beta, drawdown</figcaption></figure>
-    <figure><a href="images/alpha-chart.webp" target="_blank"><img src="images/alpha-chart.webp" alt="The same run against NIFTYBEES and the universe, month by month" loading="lazy"></a><figcaption>The same run against NIFTYBEES and the universe, month by month</figcaption></figure>
-    <figure><a href="images/pulse-strategy-code.webp" target="_blank"><img src="images/pulse-strategy-code.webp" alt="Pulse Research: an options strategy's code, edited in the app" loading="lazy"></a><figcaption>Pulse Research: an example options strategy (research only, not deployed), edited and tested in the app</figcaption></figure>
-    <figure><a href="images/python-alpha.webp" target="_blank"><img src="images/python-alpha.webp" alt="A Python alpha calling a trained model" loading="lazy"></a><figcaption>An alpha in Python: a trained ranking model plugged into the same backtester</figcaption></figure>
-    <figure><a href="images/chart-study.webp" target="_blank"><img src="images/chart-study.webp" alt="Chart Study: any name or index, daily or by the minute" loading="lazy"></a><figcaption>Chart Study: any name or index, daily or by the minute</figcaption></figure>
-    <figure><a href="images/paper-trading.webp" target="_blank"><img src="images/paper-trading.webp" alt="Paper Trading: one account, a sub-book per trade type" loading="lazy"></a><figcaption>Paper Trading: one account, a sub-book per trade type</figcaption></figure>
-    <figure><a href="images/paper-orders.webp" target="_blank"><img src="images/paper-orders.webp" alt="Paper Trading orders: placed in the opening auction, each with its history" loading="lazy"></a><figcaption>Paper Trading orders: placed in the opening auction, each with its history</figcaption></figure>
-    <figure><a href="images/strategy-mixing.webp" target="_blank"><img src="images/strategy-mixing.webp" alt="Mixing strategies: what the mix would have done, with each one's share" loading="lazy"></a><figcaption>Mixing strategies: what the mix would have done, with each one's share</figcaption></figure>
-    <figure><a href="images/risk-management.webp" target="_blank"><img src="images/risk-management.webp" alt="Risk Management: caps that can only tighten a strategy's own risk" loading="lazy"></a><figcaption>Risk Management: caps that can only tighten a strategy's own risk</figcaption></figure>
-    <figure><a href="images/engine-config.webp" target="_blank"><img src="images/engine-config.webp" alt="Engine settings: fills, slippage, the action delay, the universe floors" loading="lazy"></a><figcaption>Engine settings: fills, slippage, the action delay, the universe floors</figcaption></figure>
-    <figure><a href="images/history.webp" target="_blank"><img src="images/history.webp" alt="History: a simulated session's P&amp;L minute by minute, by trade type" loading="lazy"></a><figcaption>History: a simulated session's P&amp;L minute by minute, by trade type</figcaption></figure>
-    <figure><a href="images/docs.webp" target="_blank"><img src="images/docs.webp" alt="The docs, readable inside the app" loading="lazy"></a><figcaption>The docs, readable inside the app</figcaption></figure>
+    <figure><a href="images/alphas.webp"><img src="images/alphas.webp" alt="Alpha Research: every alpha with its best run" loading="lazy"></a><figcaption>Alpha Research: every alpha with its best run</figcaption></figure>
+    <figure><a href="images/alpha-result.webp"><img src="images/alpha-result.webp" alt="An alpha's backtest: train and test kept apart, costs, beta, drawdown" loading="lazy"></a><figcaption>An alpha's backtest: train and test kept apart, costs, beta, drawdown</figcaption></figure>
+    <figure><a href="images/alpha-chart.webp"><img src="images/alpha-chart.webp" alt="The same run against NIFTYBEES and the universe, month by month" loading="lazy"></a><figcaption>The same run against NIFTYBEES and the universe, month by month</figcaption></figure>
+    <figure><a href="images/pulse-strategy-code.webp"><img src="images/pulse-strategy-code.webp" alt="Pulse Research: an options strategy's code, edited in the app" loading="lazy"></a><figcaption>Pulse Research: an example options strategy (research only, not deployed), edited and tested in the app</figcaption></figure>
+    <figure><a href="images/python-alpha.webp"><img src="images/python-alpha.webp" alt="A Python alpha calling a trained model" loading="lazy"></a><figcaption>An alpha in Python: a trained ranking model plugged into the same backtester</figcaption></figure>
+    <figure><a href="images/chart-study.webp"><img src="images/chart-study.webp" alt="Chart Study: any name or index, daily or by the minute" loading="lazy"></a><figcaption>Chart Study: any name or index, daily or by the minute</figcaption></figure>
+    <figure><a href="images/paper-trading.webp"><img src="images/paper-trading.webp" alt="Paper Trading: one account, a sub-book per trade type" loading="lazy"></a><figcaption>Paper Trading: one account, a sub-book per trade type</figcaption></figure>
+    <figure><a href="images/paper-orders.webp"><img src="images/paper-orders.webp" alt="Paper Trading orders: placed in the opening auction, each with its history" loading="lazy"></a><figcaption>Paper Trading orders: placed in the opening auction, each with its history</figcaption></figure>
+    <figure><a href="images/strategy-mixing.webp"><img src="images/strategy-mixing.webp" alt="Mixing strategies: what the mix would have done, with each one's share" loading="lazy"></a><figcaption>Mixing strategies: what the mix would have done, with each one's share</figcaption></figure>
+    <figure><a href="images/risk-management.webp"><img src="images/risk-management.webp" alt="Risk Management: caps that can only tighten a strategy's own risk" loading="lazy"></a><figcaption>Risk Management: caps that can only tighten a strategy's own risk</figcaption></figure>
+    <figure><a href="images/engine-config.webp"><img src="images/engine-config.webp" alt="Engine settings: fills, slippage, the action delay, the universe floors" loading="lazy"></a><figcaption>Engine settings: fills, slippage, the action delay, the universe floors</figcaption></figure>
+    <figure><a href="images/history.webp"><img src="images/history.webp" alt="History: a simulated session's P&amp;L minute by minute, by trade type" loading="lazy"></a><figcaption>History: a simulated session's P&amp;L minute by minute, by trade type</figcaption></figure>
+    <figure><a href="images/docs.webp"><img src="images/docs.webp" alt="The docs, readable inside the app" loading="lazy"></a><figcaption>The docs, readable inside the app</figcaption></figure>
   </div>
 </section>
 
-<section class="wrap block">
-  <h2>Built with</h2>
-  <p class="stack">Python, pandas, NumPy, FastAPI, Redis Streams, PostgreSQL, Angular, TypeScript, WebSockets,
+<section class="block split">
+  <header class="side"><span class="num">06</span><h2>Built <strong>with</strong></h2></header>
+  <p class="stack body">Python, pandas, NumPy, FastAPI, Redis Streams, PostgreSQL, Angular, TypeScript, WebSockets,
     Kotak Neo and Angel One APIs, NautilusTrader for cross-checks. Started in July 2026, about 2,000 commits so far.</p>
 </section>
 
-<section id="me" class="wrap block me">
-  <h2>Who built it</h2>
-  <p>I am Shreekar Mane, a final-year Computer Science student at IIT Jodhpur. I have also written an x86
-    kernel and a bare-metal ARM RTOS from scratch, and interned as an SDE at MoveInSync (May to Jul 2026). I finished 5th in the
-    TrexSim quant alpha challenge. I am looking for quant developer and quant researcher roles.</p>
-  <p class="links">
-    <a href="https://shreekar2005.github.io/">Portfolio and CV</a>
-    <a href="https://github.com/shreekar2005">GitHub</a>
-    <a href="https://www.linkedin.com/in/shreekar1069/">LinkedIn</a>
-  </p>
+<section id="me" class="block split">
+  <header class="side"><span class="num">07</span><h2>Who <strong>built it</strong></h2></header>
+  <div class="body">
+    <p>I am Shreekar Mane, a final-year Computer Science student at IIT Jodhpur. I have also written an x86
+      kernel and a bare-metal ARM RTOS from scratch, and interned as an SDE at MoveInSync (May to Jul 2026). I
+      finished 5th in the TrexSim quant alpha challenge. I am looking for quant developer and quant researcher
+      roles.</p>
+    <p class="links">
+      <a href="https://shreekar2005.github.io/">Portfolio and CV</a>
+      <a href="https://github.com/shreekar2005">GitHub</a>
+      <a href="https://www.linkedin.com/in/shreekar1069/">LinkedIn</a>
+    </p>
+  </div>
 </section>
 
 </main>
@@ -179,11 +240,43 @@
   <p>Quantropy is a personal project, not investment advice and not an offer of any service.</p>
 </footer>
 
+<dialog class="viewer" aria-label="Screen, full size">
+  <button class="close" aria-label="Close">&#10005;</button>
+  <button class="prev" aria-label="Previous screen">&#8592;</button>
+  <img alt="">
+  <p></p>
+  <button class="next" aria-label="Next screen">&#8594;</button>
+</dialog>
+
 <script>
   // A screenshot not added yet hides its frame instead of showing a broken image.
   document.querySelectorAll('.gallery img').forEach(img => {
     const hide = () => img.closest('figure').remove();
     if (img.complete && !img.naturalWidth) hide(); else img.addEventListener('error', hide);
+  });
+
+  // Screens open in a viewer on the page; without script the link opens the image.
+  const viewer = document.querySelector('.viewer'), big = viewer.querySelector('img'), words = viewer.querySelector('p');
+  let at = 0;
+  const figures = () => [...document.querySelectorAll('.gallery figure')];
+  function show(i) {
+    const all = figures(); at = (i + all.length) % all.length;
+    const img = all[at].querySelector('img');
+    big.src = img.src; big.alt = img.alt; words.textContent = all[at].querySelector('figcaption').textContent;
+    if (!viewer.open) viewer.showModal();
+  }
+  document.querySelector('.gallery').addEventListener('click', e => {
+    const fig = e.target.closest('figure'); if (!fig) return;
+    e.preventDefault(); show(figures().indexOf(fig));
+  });
+  viewer.querySelector('.prev').onclick = () => show(at - 1);
+  viewer.querySelector('.next').onclick = () => show(at + 1);
+  viewer.querySelector('.close').onclick = () => viewer.close();
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+  document.addEventListener('keydown', e => {
+    if (!viewer.open) return;
+    if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'ArrowRight') show(at + 1);
   });
 </script>
 </body>
