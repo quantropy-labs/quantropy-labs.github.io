@@ -8,6 +8,14 @@ body { margin: 0; background: var(--bg); color: var(--text);
   font: 17px/1.7 "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
+/* The dot field stays behind the whole page, so it is seen while scrolling too. */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(79, 156, 249, .5) 1.1px, transparent 1.5px); background-size: 18px 18px;
+  -webkit-mask-image: radial-gradient(ellipse 38% 55% at 100% 30%, #000, transparent 70%),
+                      radial-gradient(ellipse 30% 45% at 0% 90%, #000, transparent 70%);
+          mask-image: radial-gradient(ellipse 38% 55% at 100% 30%, #000, transparent 70%),
+                      radial-gradient(ellipse 30% 45% at 0% 90%, #000, transparent 70%);
+  opacity: .45; }
 .wrap { max-width: 106rem; margin: 0 auto; padding: 0 var(--pad); }
 
 /* Top bar */
