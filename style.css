@@ -38,7 +38,10 @@ h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
 
 .diagram { display: flex; flex-direction: column; align-items: center; gap: .4rem; margin: 1.5rem 0;
   padding: 1.5rem 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: .6rem; }
-.diagram .row { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.diagram .mid { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.diagram .col { display: flex; flex-direction: column; gap: .5rem; }
+.arrow.side { text-align: center; line-height: 1.4; }
+.arrow span { font-size: .8rem; }
 .node { border: 1px solid var(--line); background: var(--bg); border-radius: .5rem; padding: .6rem 1.1rem;
   text-align: center; min-width: 13rem; font-weight: 600; }
 .node small { display: block; color: var(--muted); font-weight: 400; font-size: .82rem; }

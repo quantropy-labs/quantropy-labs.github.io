@@ -64,20 +64,25 @@
 
 <section id="how" class="wrap block">
   <h2>How it works</h2>
-  <p>Four programs that talk only through Redis. The engines say what they would like to hold; the core
-    decides what is actually bought, because it owns the money.</p>
+  <p>Four programs that talk only through Redis, with Core in the middle. The engines say what they would like to
+    hold; Core decides what is actually bought, because it owns the money. The dashboard never trades by itself: it
+    sends its commands to Core and shows what Core reports back.</p>
 
-  <div class="diagram" aria-label="The four programs and how they connect">
-    <div class="node">Web dashboard<small>FastAPI + Angular</small></div>
-    <div class="arrow">&#8597;</div>
-    <div class="row">
-      <div class="node">Alpha engine<small>one target list a session</small></div>
-      <div class="node">Pulse engine<small>reads every minute candle</small></div>
+  <div class="diagram" aria-label="Core in the middle: the dashboard and the engines talk to it over Redis, and it talks to the broker">
+    <div class="node">Web dashboard<small>FastAPI + Angular; the research labs run here</small></div>
+    <div class="arrow">commands &#8595; &nbsp; &#8593; status, book, ticks &nbsp; (Redis)</div>
+    <div class="mid">
+      <div class="col">
+        <div class="node">Alpha engine<small>one target list a session</small></div>
+        <div class="node">Pulse engine<small>reads every minute candle</small></div>
+      </div>
+      <div class="arrow side">&#8592; candles, universes<br>targets &#8594;<br><span>(Redis)</span></div>
+      <div class="node core">Core<small>sizing, risk checks, orders, fills, the book</small></div>
     </div>
-    <div class="arrow">&#8597; Redis streams &#8597;</div>
-    <div class="node core">Core<small>sizing, risk checks, orders, fills, the book</small></div>
     <div class="arrow">&#8597;</div>
-    <div class="node">Broker feed and orders<small>or a replay of stored data</small></div>
+    <div class="node">Broker feed and orders<small>or a recorded session, or stored bars, in a simulation</small></div>
+    <div class="arrow">&#8595;</div>
+    <div class="node">PostgreSQL and the data store<small>history, run reports, orders, research; NSE data since 2013</small></div>
   </div>
 
   <ul class="points">
