@@ -30,14 +30,14 @@ nav a:hover { color: var(--text); text-decoration: none; }
           mask-image: radial-gradient(ellipse 60% 70% at 70% 45%, #000 0%, transparent 75%); opacity: .9; }
 .hero .wrap { position: relative; padding-top: clamp(4rem, 10vw, 8rem); padding-bottom: clamp(3rem, 7vw, 5.5rem); }
 .hero h1 { font-size: clamp(2.4rem, 6.2vw, 5.4rem); line-height: 1.04; font-weight: 300; letter-spacing: -.02em;
-  margin: 0 0 2rem; max-width: 19ch; }
+  margin: 0 0 2rem; max-width: 22ch; }
 .hero h1 strong { font-weight: 800; }
 .hero h1 .cursor { display: inline-block; width: .08em; height: .9em; background: var(--accent); margin-left: .06em;
   vertical-align: -.08em; animation: blink 1.1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 .lead { font-size: clamp(1.05rem, 1.4vw, 1.25rem); max-width: 46rem; margin: 0 0 1rem; }
 .by { color: var(--muted); margin: 0; }
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); margin-top: 3.5rem;
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(45%, 11rem), 1fr)); margin-top: 3.5rem;
   border-top: 1px solid var(--line); }
 .facts div { padding: 1.2rem 1rem 0 0; }
 .facts b { display: block; font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 800; line-height: 1.2; }
@@ -118,7 +118,10 @@ figcaption { padding: .75rem 1rem; color: var(--muted); font-size: .92rem; line-
   .split { grid-template-columns: 1fr; }
   .side { position: static; }
   .row { grid-template-columns: 1fr; }
-  nav { display: none; }
+  nav { flex-wrap: nowrap; overflow-x: auto; gap: 1.1rem; scrollbar-width: none; }
+  nav::-webkit-scrollbar { display: none; }
+  nav a { white-space: nowrap; font-size: .85rem; }
+  .brand span { display: none; }
   .swipe { display: block; }
   .hero::before { inset: 0; opacity: .3; }
 }
