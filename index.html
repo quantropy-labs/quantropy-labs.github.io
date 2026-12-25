@@ -43,15 +43,17 @@
   <header class="side"><span class="num">01</span><h2>What it <strong>is</strong></h2></header>
   <div class="body rows">
     <div class="row"><h3>Alpha Research</h3>
-      <p>Strategies that hold shares overnight, written as short formulas over a dates x stocks matrix, with
+      <p>Strategies that hold shares, ETFs or futures overnight, written as short formulas over a dates x stocks matrix, with
         48 operators (ranks, z-scores, time-series windows, sector neutralising) and 127 data fields: prices,
         volumes, delivery data, results, F&amp;O open interest and more.</p></div>
     <div class="row"><h3>Pulse Research</h3>
       <p>Intraday strategies written in Python, fed minute candles in the same order the live market sends
-        them. Equity, futures and index options, with the option contract picked by a rule.</p></div>
+        them. Equity, futures and index options, with the option contract picked by a rule. A strategy can also choose how
+        its orders go out: at once, in equal parts over time, or a small part shown at a time.</p></div>
     <div class="row"><h3>Simulation and Paper Trading</h3>
       <p>Replay any past day candle by candle, or a recorded live session tick by tick. Paper Trading runs the
-        deployed strategies on today's market with paper money.</p></div>
+        deployed strategies on today's market with paper money. A made-up broker with a made-up market can misbehave on
+        purpose, to see what the system does when a real one would.</p></div>
     <div class="row"><h3>Real Trading</h3>
       <p>Connected to two brokers' APIs (Kotak Neo and Angel One) for the live feed and orders. It is built but
         kept switched off until paper trading has proven the strategies.</p></div>
@@ -129,15 +131,23 @@
   <div class="split">
     <div></div>
     <ul class="points body">
-      <li><strong>One code path.</strong> A backtest, a simulation, paper trading and real trading go through the
-        same core. They differ only in where prices come from and who fills the order, so a result in research
-        means the same thing live.</li>
+      <li><strong>One code path.</strong> A full backtest, a simulation, paper trading and real trading go through the
+        same core. They differ only in where prices come from and who fills the order, so a strategy is not tested
+        on one set of rules and traded on another.</li>
       <li><strong>Separate stacks.</strong> Simulation, paper and real each run with their own Redis, and every run
         carries its own token, so a signal from an old run can never reach a new one.</li>
       <li><strong>Deterministic replays.</strong> A simulation waits for every engine to finish each minute before
         moving on, so a result does not depend on how fast the machine is.</li>
       <li><strong>Risk lives in one place.</strong> Stops, daily loss limits, exposure and leverage caps are the
         core's, checked the same way in research and live.</li>
+      <li><strong>No order gets lost.</strong> An answer that never comes, a fill reported twice, an order that vanishes
+        at the broker: the core finds each order again by its own mark and never invents a fill. 21 such faults are
+        played against it in about 2,000 random sessions, and each must end with its book equal to the broker's.</li>
+      <li><strong>An exchange is a file.</strong> Trading hours, auctions, price bands, segments and order rules of NSE
+        and BSE are data the programs read, and each broker's differences stay in that broker's own code.</li>
+      <li><strong>Made to be left running.</strong> Programs that stop are started again, alerts can go to Telegram, the
+        database is backed up every night, every change is logged with who made it, and an upgrade can be undone with
+        one command.</li>
     </ul>
   </div>
 </section>
@@ -151,6 +161,9 @@
       <li><strong>No trading on the price you used to decide.</strong> A signal on the minute starting at T trades
         from the open of minute T + 1 (or later, with a delay setting). An overnight strategy trades at the next
         morning's opening auction.</li>
+      <li><strong>Orders wait their turn.</strong> In paper trading an order meets the live order book, five price levels
+        deep: it takes what is offered, waits in the queue behind the orders before it, and may fill in parts or not
+        at all.</li>
       <li><strong>Every Indian charge.</strong> STT, exchange fees, stamp duty, SEBI fee, GST, the broker's DP charge
         and brokerage, per order, as the broker would bill them. Option spreads are charged too.</li>
       <li><strong>The right companies on the right day.</strong> Universes are rebuilt day by day from what was known
@@ -160,7 +173,8 @@
       <li><strong>Train and test periods kept apart</strong>, and a quick mode that hides the test years until the
         idea is ready to be judged on them.</li>
       <li><strong>Cross-checked.</strong> I reran strategies through an independent open-source engine
-        (NautilusTrader) and the two agree.</li>
+        (NautilusTrader) and the two agree. In the latest check, a week of an intraday strategy, both made the same
+        46 trades and ended three paise apart.</li>
     </ul>
   </div>
 </section>
@@ -176,10 +190,11 @@
       <li>Still positive with its <strong>ten best days removed</strong>, so it is not two lucky days.</li>
       <li>And judged by what it does to the <strong>whole account</strong> next to the strategies already running.</li>
     </ul>
-    <p>I have tested around 80 ideas this way: opening auction gaps, results announcements, F&amp;O open
+    <p>I have tested more than 100 ideas and variations this way: opening auction gaps, results announcements, F&amp;O open
       interest, option selling around expiry, overnight holding, volume bursts and many more. Most failed, and I
-      keep a written note of why each one did. That ledger taught me more than the few that passed. One intraday
-      strategy made it through and is deployed to paper trading.</p>
+      keep a written note of why each one did. That ledger taught me more than the few I kept. Five
+      strategies, two overnight and three intraday, now run in paper trading, where they have to prove themselves before
+      any real money.</p>
   </div>
 </section>
 
@@ -197,12 +212,14 @@
     <figure><a href="images/pulse-strategy-code.webp"><img src="images/pulse-strategy-code.webp" alt="Pulse Research: an options strategy's code, edited in the app" loading="lazy"></a><figcaption>Pulse Research: an example options strategy (research only, not deployed), edited and tested in the app</figcaption></figure>
     <figure><a href="images/python-alpha.webp"><img src="images/python-alpha.webp" alt="A Python alpha calling a trained model" loading="lazy"></a><figcaption>An alpha in Python: a trained ranking model plugged into the same backtester</figcaption></figure>
     <figure><a href="images/chart-study.webp"><img src="images/chart-study.webp" alt="Chart Study: any name or index, daily or by the minute" loading="lazy"></a><figcaption>Chart Study: any name or index, daily or by the minute</figcaption></figure>
+    <figure><a href="images/option-chain.webp"><img src="images/option-chain.webp" alt="Option chain: any stored day since 2013, with volatility and greeks" loading="lazy"></a><figcaption>Option chain: any stored day since 2013, with volatility and greeks</figcaption></figure>
     <figure><a href="images/paper-trading.webp"><img src="images/paper-trading.webp" alt="Paper Trading: one account, a sub-book per trade type" loading="lazy"></a><figcaption>Paper Trading: one account, a sub-book per trade type</figcaption></figure>
     <figure><a href="images/paper-orders.webp"><img src="images/paper-orders.webp" alt="Paper Trading orders: placed in the opening auction, each with its history" loading="lazy"></a><figcaption>Paper Trading orders: placed in the opening auction, each with its history</figcaption></figure>
     <figure><a href="images/strategy-mixing.webp"><img src="images/strategy-mixing.webp" alt="Mixing strategies: what the mix would have done, with each one's share" loading="lazy"></a><figcaption>Mixing strategies: what the mix would have done, with each one's share</figcaption></figure>
     <figure><a href="images/risk-management.webp"><img src="images/risk-management.webp" alt="Risk Management: caps that can only tighten a strategy's own risk" loading="lazy"></a><figcaption>Risk Management: caps that can only tighten a strategy's own risk</figcaption></figure>
     <figure><a href="images/engine-config.webp"><img src="images/engine-config.webp" alt="Engine settings: fills, slippage, the action delay, the universe floors" loading="lazy"></a><figcaption>Engine settings: fills, slippage, the action delay, the universe floors</figcaption></figure>
     <figure><a href="images/history.webp"><img src="images/history.webp" alt="History: a simulated session's P&amp;L minute by minute, by trade type" loading="lazy"></a><figcaption>History: a simulated session's P&amp;L minute by minute, by trade type</figcaption></figure>
+    <figure><a href="images/control-room.webp"><img src="images/control-room.webp" alt="Control Room: every program of every stack, and the messages between them" loading="lazy"></a><figcaption>Control Room: every program of every stack, and the messages between them</figcaption></figure>
     <figure><a href="images/docs.webp"><img src="images/docs.webp" alt="The docs, readable inside the app" loading="lazy"></a><figcaption>The docs, readable inside the app</figcaption></figure>
   </div>
 </section>
@@ -210,7 +227,7 @@
 <section class="block split">
   <header class="side"><span class="num">06</span><h2>Built <strong>with</strong></h2></header>
   <p class="stack body">Python, pandas, NumPy, FastAPI, Redis Streams, PostgreSQL, Angular, TypeScript, WebSockets,
-    Kotak Neo and Angel One APIs, NautilusTrader for cross-checks. Started in July 2026, about 2,000 commits so far.</p>
+    Kotak Neo and Angel One APIs, NautilusTrader for cross-checks. Started in July 2026, about 2,300 commits so far.</p>
 </section>
 
 <section id="me" class="block split">
