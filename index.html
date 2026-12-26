@@ -49,14 +49,17 @@
     <div class="row"><h3>Pulse Research</h3>
       <p>Intraday strategies written in Python, fed minute candles in the same order the live market sends
         them. Equity, futures and index options, with the option contract picked by a rule. A strategy can also choose how
-        its orders go out: at once, in equal parts over time, or a small part shown at a time.</p></div>
+        its orders go out: at once, in equal parts over time, or a small part shown at a time. Its signals may also come from
+        outside, such as a TradingView alert, and are sized and risk-checked like any other.</p></div>
     <div class="row"><h3>Simulation and Paper Trading</h3>
       <p>Replay any past day candle by candle, or a recorded live session tick by tick. Paper Trading runs the
-        deployed strategies on today's market with paper money. A made-up broker with a made-up market can misbehave on
+        deployed strategies on today's market with paper money, and keeps all it took in, so a day that looks wrong can be
+        played again, order by order. A made-up broker with a made-up market can misbehave on
         purpose, to see what the system does when a real one would.</p></div>
     <div class="row"><h3>Real Trading</h3>
       <p>Connected to two brokers' APIs (Kotak Neo and Angel One) for the live feed and orders. It is built but
-        kept switched off until paper trading has proven the strategies.</p></div>
+        kept switched off until paper trading has proven the strategies. Before real money, a page of guided checks asks the
+        broker for each thing the system relies on, one share at a time.</p></div>
   </div>
 </section>
 
