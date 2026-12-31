@@ -90,13 +90,13 @@ h3 { margin: 0; font-size: 1.1rem; font-weight: 700; }
 .legend { color: var(--muted); font-size: .9rem; margin: .8rem 0 0; }
 
 /* Screens */
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 1.4rem;
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 36rem), 1fr)); gap: 1.4rem;
   margin-top: 1.5rem; }
 figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
   transition: border-color .15s, transform .15s; }
 figure:hover { border-color: var(--accent); transform: translateY(-2px); }
 figure a { display: block; cursor: zoom-in; }
-figure img { display: block; width: 100%; aspect-ratio: 1568 / 694; object-fit: cover; object-position: top; }
+figure img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: top; }
 figcaption { padding: .75rem 1rem; color: var(--muted); font-size: .92rem; line-height: 1.5; }
 
 .viewer { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
