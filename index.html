@@ -7,14 +7,14 @@
   <meta name="description" content="Quantropy is an algorithmic trading system for the Indian market (NSE and BSE), built by Shreekar Mane: strategy research labs, realistic backtests, paper trading and an execution core with risk controls.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap top-row">
-    <a class="brand" href="#" aria-label="Quantropy"><i></i><span>Quantropy</span></a>
+    <a class="brand" href="#" aria-label="Quantropy"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="8" width="3.6" height="7" rx="1"/><rect x="6.2" y="1" width="3.6" height="14" rx="1"/><rect x="11.4" y="5" width="3.6" height="10" rx="1"/></svg><span>Quantropy</span></a>
     <nav>
       <a href="#what">What it is</a>
       <a href="#how">How it works</a>
@@ -77,7 +77,7 @@
     <svg viewBox="0 0 1100 600" role="img" aria-label="Core in the middle: the dashboard above it, the alpha and pulse engines on its left, the broker on its right, the database below. The programs talk over Redis.">
       <defs>
         <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11"
-                markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4f9cf9"/></marker>
+                markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b9dff"/></marker>
       </defs>
 
       <rect class="box" x="420" y="20" width="260" height="84" rx="10"/>
@@ -211,16 +211,16 @@
     <figure><a href="images/alphas.webp"><img src="images/alphas.webp" alt="Alpha Research: every alpha with its best run" loading="lazy"></a><figcaption>Alpha Research: every alpha with its best run</figcaption></figure>
     <figure><a href="images/alpha-result.webp"><img src="images/alpha-result.webp" alt="An alpha's backtest: train and test kept apart, costs, beta, drawdown" loading="lazy"></a><figcaption>An alpha's backtest: train and test kept apart, costs, beta, drawdown</figcaption></figure>
     <figure><a href="images/alpha-chart.webp"><img src="images/alpha-chart.webp" alt="The same run against NIFTYBEES and the universe, month by month" loading="lazy"></a><figcaption>The same run against NIFTYBEES and the universe, month by month</figcaption></figure>
-    <figure><a href="images/pulse-strategy-code.webp"><img src="images/pulse-strategy-code.webp" alt="Pulse Research: an options strategy's code, edited in the app" loading="lazy"></a><figcaption>Pulse Research: an example options strategy (research only, not deployed), edited and tested in the app</figcaption></figure>
+    <figure><a href="images/pulse-strategy-code.webp"><img src="images/pulse-strategy-code.webp" alt="Pulse Research: an intraday strategy's code, edited in the app" loading="lazy"></a><figcaption>Pulse Research: an example intraday strategy (research only, not deployed), edited and tested in the app</figcaption></figure>
     <figure><a href="images/python-alpha.webp"><img src="images/python-alpha.webp" alt="A Python alpha calling a trained model" loading="lazy"></a><figcaption>An alpha in Python: a trained ranking model plugged into the same backtester</figcaption></figure>
-    <figure><a href="images/chart-study.webp"><img src="images/chart-study.webp" alt="Chart Study: any name or index, daily or by the minute" loading="lazy"></a><figcaption>Chart Study: any name or index, daily or by the minute</figcaption></figure>
+    <figure><a href="images/chart-study.webp"><img src="images/chart-study.webp" alt="Chart Study: any share, index or option, daily or by the minute" loading="lazy"></a><figcaption>Chart Study: any share, index or option, daily or by the minute</figcaption></figure>
     <figure><a href="images/option-chain.webp"><img src="images/option-chain.webp" alt="Option chain: any stored day since 2013, with volatility and greeks" loading="lazy"></a><figcaption>Option chain: any stored day since 2013, with volatility and greeks</figcaption></figure>
     <figure><a href="images/paper-trading.webp"><img src="images/paper-trading.webp" alt="Paper Trading: one account, a sub-book per trade type" loading="lazy"></a><figcaption>Paper Trading: one account, a sub-book per trade type</figcaption></figure>
     <figure><a href="images/paper-orders.webp"><img src="images/paper-orders.webp" alt="Paper Trading orders: placed in the opening auction, each with its history" loading="lazy"></a><figcaption>Paper Trading orders: placed in the opening auction, each with its history</figcaption></figure>
     <figure><a href="images/strategy-mixing.webp"><img src="images/strategy-mixing.webp" alt="Mixing strategies: what the mix would have done, with each one's share" loading="lazy"></a><figcaption>Mixing strategies: what the mix would have done, with each one's share</figcaption></figure>
     <figure><a href="images/risk-management.webp"><img src="images/risk-management.webp" alt="Risk Management: caps that can only tighten a strategy's own risk" loading="lazy"></a><figcaption>Risk Management: caps that can only tighten a strategy's own risk</figcaption></figure>
     <figure><a href="images/engine-config.webp"><img src="images/engine-config.webp" alt="Engine settings: fills, slippage, the action delay, the universe floors" loading="lazy"></a><figcaption>Engine settings: fills, slippage, the action delay, the universe floors</figcaption></figure>
-    <figure><a href="images/history.webp"><img src="images/history.webp" alt="History: a simulated session's P&amp;L minute by minute, by trade type" loading="lazy"></a><figcaption>History: a simulated session's P&amp;L minute by minute, by trade type</figcaption></figure>
+    <figure><a href="images/history.webp"><img src="images/history.webp" alt="History: the paper account's P&amp;L day by day, by trade type" loading="lazy"></a><figcaption>History: the paper account's P&amp;L day by day, by trade type</figcaption></figure>
     <figure><a href="images/control-room.webp"><img src="images/control-room.webp" alt="Control Room: every program of every stack, and the messages between them" loading="lazy"></a><figcaption>Control Room: every program of every stack, and the messages between them</figcaption></figure>
     <figure><a href="images/docs.webp"><img src="images/docs.webp" alt="The docs, readable inside the app" loading="lazy"></a><figcaption>The docs, readable inside the app</figcaption></figure>
   </div>
