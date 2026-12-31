@@ -30,11 +30,11 @@
 <section class="hero">
   <div class="wrap">
     <h1>An algorithmic trading system for the Indian market, <strong>built from scratch</strong><span class="cursor"></span></h1>
-    <p class="lead">Quantropy is my personal project to learn how quant trading really works: researching a
-      strategy, testing it honestly, and running it against the live market with the money side handled
-      carefully. One web dashboard drives all of it.</p>
-    <p class="by">Built by <a href="https://shreekar2005.github.io/">Shreekar Mane</a>, CSE at IIT Jodhpur. The code is private; I am happy
-      to show it in a call.</p>
+    <p class="lead">Quantropy takes a trading idea from research to the live market: test it at realistic costs,
+      replay it on recorded sessions, and run it on today's prices with every order checked against your risk limits. One
+      web dashboard drives all of it.</p>
+    <p class="by">Designed and built by <a href="https://shreekar2005.github.io/">Shreekar Mane</a>, IIT Jodhpur. The source is private;
+      a walkthrough is available on request.</p>
   </div>
 </section>
 
@@ -56,9 +56,11 @@
       <p>Replay any past day candle by candle, or a recorded live session tick by tick. Paper Trading runs the
         deployed strategies on today's market with paper money, and keeps all it took in, so a day that looks wrong can be
         played again, order by order. A made-up broker with a made-up market can misbehave on
-        purpose, to see what the system does when a real one would.
-          In Paper Trading I can also buy and sell shares by hand, with money kept apart from the strategies' and the same
-          fees, fills and risk checks.</p></div>
+        purpose, to prove what the system does when a real one would.</p></div>
+    <div class="row"><h3>Manual trading</h3>
+      <p>Trade by hand as in a broker's app, in a simulation or on today's market with paper money: shares, futures and
+        options, with a watchlist, live chart, option chain, market depth, and market, limit and stop orders. Its money is
+        kept apart from the strategies', under the same fees, fills and risk checks.</p></div>
     <div class="row"><h3>Real Trading</h3>
       <p>Connected to two brokers' APIs (Kotak Neo and Angel One) for the live feed and orders. It is built but
         kept switched off until paper trading has proven the strategies. Before real money, a page of guided checks asks the
@@ -159,10 +161,10 @@
 </section>
 
 <section id="backtests" class="block split">
-  <header class="side"><span class="num">03</span><h2>Backtests that <strong>try not to lie</strong></h2></header>
+  <header class="side"><span class="num">03</span><h2>Backtests you can <strong>trust</strong></h2></header>
   <div class="body">
-    <p>Most homemade backtests look great because they cheat without meaning to. These are the things Quantropy
-      does to avoid that:</p>
+    <p>A backtest is only useful if the live market can repeat it. Quantropy closes the gaps that usually make
+      the two differ:</p>
     <ul class="points">
       <li><strong>No trading on the price you used to decide.</strong> A signal on the minute starting at T trades
         from the open of minute T + 1 (or later, with a delay setting). An overnight strategy trades at the next
@@ -178,27 +180,27 @@
       <li><strong>Prices adjusted for splits and bonuses</strong>, with an audit that flags suspicious data.</li>
       <li><strong>Train and test periods kept apart</strong>, and a quick mode that hides the test years until the
         idea is ready to be judged on them.</li>
-      <li><strong>Cross-checked.</strong> I reran strategies through an independent open-source engine
-        (NautilusTrader) and the two agree. In the latest check, a week of an intraday strategy, both made the same
+      <li><strong>Cross-checked.</strong> Strategies are run again through an independent open-source engine
+        (NautilusTrader), and the two agree. In the latest check, a week of an intraday strategy, both made the same
         46 trades and ended three paise apart.</li>
     </ul>
   </div>
 </section>
 
 <section id="research" class="block split">
-  <header class="side"><span class="num">04</span><h2>How I <strong>research</strong></h2></header>
+  <header class="side"><span class="num">04</span><h2>Research <strong>discipline</strong></h2></header>
   <div class="body">
     <p>Every idea starts from a reason someone else would pay for it: a forced seller, a slow reaction to news, a
-      fee, a rule of the exchange. Then it has to clear a bar I wrote down before testing:</p>
+      fee, a rule of the exchange. Then it has to clear a bar set down before testing:</p>
     <ul class="points">
       <li>Profitable <strong>after all costs</strong>, in <strong>every year</strong>.</li>
       <li>On <strong>both halves</strong> of ten years of data (2017 to 2021 and 2022 to 2026).</li>
       <li>Still positive with its <strong>ten best days removed</strong>, so it is not two lucky days.</li>
       <li>And judged by what it does to the <strong>whole account</strong> next to the strategies already running.</li>
     </ul>
-    <p>I have looked at opening auction gaps, results announcements, F&amp;O open interest, option selling around expiry,
-      overnight holding, volume bursts and more. Most ideas fail, and I keep a written note of why each one did. That
-      ledger taught me more than the few I kept. Five strategies, two overnight and three intraday, now run in paper
+    <p>The research covers opening auction gaps, results announcements, F&amp;O open interest, option selling around expiry,
+      overnight holding, volume bursts and more. Most ideas are rejected, each with a written record of why, so no idea is
+      tested twice by accident. Five strategies, two overnight and three intraday, now run in paper
       trading, where they have to prove themselves before any real money.</p>
   </div>
 </section>
@@ -238,9 +240,9 @@
 <section id="me" class="block split">
   <header class="side"><span class="num">07</span><h2>Who <strong>built it</strong></h2></header>
   <div class="body">
-    <p>I am Shreekar Mane, a final-year Computer Science student at IIT Jodhpur. I have also written an x86
-      kernel and a bare-metal ARM RTOS from scratch, and interned as an SDE at MoveInSync (May to Jul 2026). I
-      finished 5th in the TrexSim quant alpha challenge.</p>
+    <p>Shreekar Mane, Computer Science at IIT Jodhpur, designs and builds Quantropy end to end. Earlier work includes an
+      x86 kernel and a bare-metal ARM RTOS written from scratch, a software engineering internship at MoveInSync (May to
+      Jul 2026), and 5th place in the TrexSim quant alpha challenge.</p>
     <p class="links">
       <a href="https://shreekar2005.github.io/">Portfolio and CV</a>
       <a href="https://github.com/shreekar2005">GitHub</a>
@@ -252,7 +254,8 @@
 </main>
 
 <footer class="wrap foot">
-  <p>Quantropy is a personal project, not investment advice and not an offer of any service.</p>
+  <p>Quantropy is software for research and trading. Nothing on this page is investment advice, and past or simulated
+    results do not promise future ones.</p>
 </footer>
 
 <dialog class="viewer" aria-label="Screen, full size">
